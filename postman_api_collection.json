@@ -1,0 +1,764 @@
+{
+  "info": {
+    "_postman_id": "46feb2a6-4ea0-4562-ab36-37dc2eaa75e7",
+    "name": "Library API",
+    "description": "Collection for Library API - Borrowers, Books, and Borrowings endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "2643413"
+  },
+  "item": [
+    {
+      "name": "Borrowers",
+      "item": [
+        {
+          "name": "Register Borrower",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/borrowers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "borrowers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Register Borrower",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/borrowers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "borrowers"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:52:54 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"cf69132f-397c-44cf-a862-bb9304349832\",\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\"\n}"
+            },
+            {
+              "name": "Register Borrower - failed email already registered",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/borrowers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "borrowers"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:56:15 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"RESOURCE_CONFLICT\",\n    \"message\": \"Email is already registered: john.doe@example.com\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Register Book",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('bookId', body.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"isbn\": \"ISBN-01\",\n    \"title\": \"Book of JAVA\",\n    \"author\": \"Monkey D. Dadang\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/books",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "books"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Register Book",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"isbn\": \"ISBN-01\",\n    \"title\": \"Book of JAVA\",\n    \"author\": \"Monkey D. Dadang\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/books",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "books"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:53:36 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"cc850ae3-cb74-4329-ae45-738d94e0256f\",\n    \"isbn\": \"ISBN-01\",\n    \"title\": \"Book of JAVA\",\n    \"author\": \"Monkey D. Dadang\"\n}"
+            },
+            {
+              "name": "Register Book - failed same ISBN but different title or author",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"isbn\": \"ISBN-01\",\n    \"title\": \"Book of Golang\",\n    \"author\": \"Monkey D. Dadang\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/books",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "books"
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:56:50 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"BUSINESS_RULE_VIOLATION\",\n    \"message\": \"ISBN already exists with different title or author: ISBN-01\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "books"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Books",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/books",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "books"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:53:39 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": \"cc850ae3-cb74-4329-ae45-738d94e0256f\",\n        \"isbn\": \"ISBN-01\",\n        \"title\": \"Book of JAVA\",\n        \"author\": \"Monkey D. Dadang\"\n    }\n]"
+            },
+            {
+              "name": "Get All Books - with same ISBN but different book iD",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/books",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "books"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:57:34 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": \"cc850ae3-cb74-4329-ae45-738d94e0256f\",\n        \"isbn\": \"ISBN-01\",\n        \"title\": \"Book of JAVA\",\n        \"author\": \"Monkey D. Dadang\"\n    },\n    {\n        \"id\": \"8c51e3f4-bb68-4c99-a6b5-cbbf4b8c2541\",\n        \"isbn\": \"ISBN-01\",\n        \"title\": \"Book of JAVA\",\n        \"author\": \"Monkey D. Dadang\"\n    }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Borrowings",
+      "item": [
+        {
+          "name": "Borrow Book",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"bookId\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/borrowers/:borrowerId/borrowings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "borrowers",
+                ":borrowerId",
+                "borrowings"
+              ],
+              "variable": [
+                {
+                  "key": "borrowerId",
+                  "value": "cf69132f-397c-44cf-a862-bb9304349832"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Borrow Book",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"bookId\": \"cc850ae3-cb74-4329-ae45-738d94e0256f\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/borrowers/:borrowerId/borrowings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "borrowers",
+                    ":borrowerId",
+                    "borrowings"
+                  ],
+                  "variable": [
+                    {
+                      "key": "borrowerId",
+                      "value": "cf69132f-397c-44cf-a862-bb9304349832"
+                    }
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:54:48 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"3a970e7d-4f83-4924-83c0-c9177b1c85b1\",\n    \"borrowerId\": \"cf69132f-397c-44cf-a862-bb9304349832\",\n    \"bookId\": \"cc850ae3-cb74-4329-ae45-738d94e0256f\",\n    \"borrowedAt\": \"2026-08-27T12:54:48.160576334Z\",\n    \"returnedAt\": null,\n    \"active\": true\n}"
+            },
+            {
+              "name": "Borrow Book - failed already borrowed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"bookId\": \"cc850ae3-cb74-4329-ae45-738d94e0256f\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/borrowers/:borrowerId/borrowings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "borrowers",
+                    ":borrowerId",
+                    "borrowings"
+                  ],
+                  "variable": [
+                    {
+                      "key": "borrowerId",
+                      "value": "cf69132f-397c-44cf-a862-bb9304349832"
+                    }
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:54:54 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"RESOURCE_CONFLICT\",\n    \"message\": \"Book is already borrowed: cc850ae3-cb74-4329-ae45-738d94e0256f\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Return Book",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/borrowers/{{borrowerId}}/borrowings/{{borrowingId}}/return",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "borrowers",
+                "{{borrowerId}}",
+                "borrowings",
+                "{{borrowingId}}",
+                "return"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Return Book",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/borrowers/:borrowerId/borrowings/:borrowingId/return",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "borrowers",
+                    ":borrowerId",
+                    "borrowings",
+                    ":borrowingId",
+                    "return"
+                  ],
+                  "variable": [
+                    {
+                      "key": "borrowerId",
+                      "value": "cf69132f-397c-44cf-a862-bb9304349832"
+                    },
+                    {
+                      "key": "borrowingId",
+                      "value": "3a970e7d-4f83-4924-83c0-c9177b1c85b1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:55:45 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"3a970e7d-4f83-4924-83c0-c9177b1c85b1\",\n    \"borrowerId\": \"cf69132f-397c-44cf-a862-bb9304349832\",\n    \"bookId\": \"cc850ae3-cb74-4329-ae45-738d94e0256f\",\n    \"borrowedAt\": \"2026-08-27T12:54:48.160576Z\",\n    \"returnedAt\": \"2026-08-27T12:55:45.138183274Z\",\n    \"active\": false\n}"
+            },
+            {
+              "name": "Return Book - failed already returned",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/borrowers/:borrowerId/borrowings/:borrowingId/return",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "borrowers",
+                    ":borrowerId",
+                    "borrowings",
+                    ":borrowingId",
+                    "return"
+                  ],
+                  "variable": [
+                    {
+                      "key": "borrowerId",
+                      "value": "cf69132f-397c-44cf-a862-bb9304349832"
+                    },
+                    {
+                      "key": "borrowingId",
+                      "value": "3a970e7d-4f83-4924-83c0-c9177b1c85b1"
+                    }
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 27 Aug 2026 12:55:51 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"RESOURCE_CONFLICT\",\n    \"message\": \"Book is already returned.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "borrowerId",
+      "value": ""
+    },
+    {
+      "key": "bookId",
+      "value": ""
+    },
+    {
+      "key": "borrowingId",
+      "value": ""
+    }
+  ]
+}
